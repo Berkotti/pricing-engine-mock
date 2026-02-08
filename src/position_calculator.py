@@ -12,11 +12,10 @@ def parse_date(date_str):
 
     Desteklenen formatlar:
     - YYYY-MM-DD (ISO 8601)
-    - DD/MM/YYYY (Avrupa formati)
     - MM/DD/YYYY (US formati)
     """
-    # Try ISO format first
-    for fmt in ("%Y-%m-%d", "%d/%m/%Y", "%m/%d/%Y"):
+    # Simplified: only support ISO and US format
+    for fmt in ("%Y-%m-%d", "%m/%d/%Y"):
         try:
             return datetime.strptime(date_str, fmt)
         except ValueError:
